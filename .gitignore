@@ -1,0 +1,10 @@
+*.db
+*.class
+node_modules/
+.env
+
+.env.*
+*.log
+*.pem
+*.key
+*.zip

@@ -1,0 +1,11 @@
+RetryFlow Studio - email recovery
+
+Stop the old Java process. Back up the entire original Studio folder while stopped. Extract this build to a new folder. For existing H2 accounts copy only the stopped original studio.mv.db into the new Studio directory before startup. The first launch adds two optional address columns and a code table. Keep the original backup. Run one server only.
+
+Demo on Windows with Docker Desktop and your existing studio-mail container mapped to SMTP 1026 and UI 8026: run start-otp-demo.bat in a fresh test folder. Use disposable accounts. Mailpit captures every message. Anyone who can view it can reset demo-linked accounts. Demo links are stored separately and cannot receive real reset codes.
+
+Private email: use a STARTTLS SMTP provider. In the server environment configure SMTP_HOST, SMTP_PORT (usually 587), SMTP_USER, SMTP_PASSWORD and MAIL_FROM. Remove MAIL_TEST and DEMO_OTP. MAIL_TO is only for the original shared job notifications, never the address for recovery. Keep credentials private. Run start.bat. Do not expose Studio to the internet.
+
+Sign in and click Recovery email. Enter your address and current password. Send verification code and confirm the six digits. Sign out. Choose Forgot password? then Use email OTP. Enter username and Send OTP. Supply the new code and new password twice. Save the replacement recovery key privately. The previous key and sessions are invalidated. Codes last 10 minutes with five attempts. Wait 60 seconds before resending. Requesting another code replaces the previous code. Check the server terminal for delivery failures.
+
+Existing accounts must enroll while signed in using their current password. Original key recovery remains available. No automatic enrollment or unlock for users missing both credentials.
